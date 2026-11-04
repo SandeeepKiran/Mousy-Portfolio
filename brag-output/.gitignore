@@ -1,0 +1,8 @@
+# Keep the video, poster, copy and composition source. Ignore only dependencies,
+# raw frame dumps and caches.
+node_modules/
+frames/
+work/frames/
+*.frame.jpg
+__pycache__/
+.cache/

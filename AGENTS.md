@@ -21,6 +21,7 @@ hourly, and mirrors every branch at `https://sandeeepkiran.github.io/<branch>/`.
 | `live.txt` | One word: the branch shown at `/Mousy-Portfolio/`. Sandeep edits this by hand. Keep it at the top level. |
 | `.github/build-site.sh` | Builds the site from all branches. **Also used by the shell repo** (downloaded from here), so keep its arguments stable. |
 | `.github/workflows/deploy.yml` | Builds and deploys on push to main, branch delete, or the Run workflow button. |
+| `brag-output/` | Launch video for the README (not a design; the build skips `main`). Never overwrite; a new run goes into `brag-output-<timestamp>/`. |
 
 Design work happens on design branches (`david`, `jonny`, trials). Each has its own `AGENTS.md`.
 

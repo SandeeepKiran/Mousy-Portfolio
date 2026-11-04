@@ -2,6 +2,10 @@
 
 Design trials for **Sandeep Kiran's Portfolio**. Every branch is one design, and every branch is live.
 
+[![Mousy Portfolio launch video: every branch is a design, and every branch is live](brag-output/brag.gif)](brag-output/brag.mp4)
+
+*21-second video: [MP4 with sound](brag-output/brag.mp4) · [poster](brag-output/brag.jpg)*
+
 | Link | Shows |
 |---|---|
 | https://sandeeepkiran.github.io/Mousy-Portfolio/ | the branch named in [`live.txt`](live.txt) |

@@ -1,0 +1,1 @@
+My portfolio has more than one outfit. Every git branch is a full design with its own live link, and one word in live.txt picks which one is live. The current look scrolls into a hologram. Open source (AGPL-3.0): github.com/SandeeepKiran/Mousy-Portfolio

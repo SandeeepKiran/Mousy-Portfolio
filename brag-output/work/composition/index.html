@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mousy Portfolio - launch video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800;900&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  /* Colours come from the david design (sites/david/css/styles.css). */
+  :root {
+    --cream: #f5efe6; --sand: #f1e5d5; --sand-dark: #ebdfcf; --beige: #ece0d0;
+    --ink: #2d2a24; --ink-soft: #5f5646; --line: #dfd2bf;
+    --accent: #ff8400; --navy: #1f3a78; --blue-deep: #011763; --blue: #0748b8; --cyan: #8ae8ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+  body { font-family: Urbanist, "Segoe UI", sans-serif; color: var(--ink); }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--cream); }
+  .abs { position: absolute; will-change: transform, opacity; }
+
+  /* Soft background tint behind the browser scenes. */
+  #bg2 { inset: 0; background: radial-gradient(1200px 700px at 50% 40%, #f7f1e8 0%, var(--beige) 70%, #e4d5c0 100%); }
+
+  /* ---------- Scene 1: hook ---------- */
+  #h1 { left: 0; width: 1920px; top: 250px; text-align: center; font-weight: 900; font-size: 150px; letter-spacing: 0.01em; line-height: 1; }
+  .tag { display: inline-block; background: var(--navy); color: #fff; font-family: Silkscreen, monospace; font-weight: 700; padding: 10px 26px 14px; }
+  #h1tag { left: 0; width: 1920px; top: 430px; text-align: center; }
+  #h1tag .tag { font-size: 78px; transform: rotate(-3deg); }
+  .thumb { width: 384px; height: 240px; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(60, 40, 10, 0.18); background: #fff; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  /* ---------- Browser window (scenes 2-3) ---------- */
+  #browser { left: 312px; top: 52px; width: 1296px; height: 852px; border-radius: 20px; overflow: hidden; background: var(--cream); box-shadow: 0 30px 80px rgba(60, 40, 10, 0.25), 0 0 0 1px rgba(45, 42, 36, 0.08); transform-origin: 50% 60%; }
+  .bar { height: 42px; background: var(--ink); display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; background: #5f5646; display: block; }
+  .bar i:nth-child(1) { background: #ff8400; }
+  .url { margin-left: 18px; flex: 1; height: 26px; border-radius: 13px; background: rgba(245, 239, 230, 0.1); color: #e8dccb; font: 500 15px/26px Urbanist, sans-serif; padding: 0 16px; letter-spacing: 0.02em; }
+  .url b { color: #fff; font-weight: 700; }
+  #viewport { position: relative; width: 1296px; height: 810px; overflow: hidden; }
+  #site { width: 1440px; height: 900px; border: 0; transform: scale(0.9); transform-origin: 0 0; display: block; background: var(--cream); }
+
+  /* ---------- Captions ---------- */
+  .cap { left: 0; width: 1920px; top: 942px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+  .cap .tag { font-size: 26px; padding: 6px 16px 9px; transform: rotate(-3deg); }
+  .cap p { font-weight: 800; font-size: 50px; letter-spacing: 0.005em; }
+  .mono { font-family: "Space Mono", monospace; font-weight: 700; }
+
+  /* ---------- Cursor ---------- */
+  #cursor { left: 0; top: 0; width: 44px; height: 52px; z-index: 50; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+
+  /* ---------- Scene 4: fan of designs ---------- */
+  #s4title { left: 0; width: 1920px; top: 96px; text-align: center; font-weight: 900; font-size: 92px; line-height: 1; }
+  #s4sub { left: 0; width: 1920px; top: 212px; text-align: center; font-weight: 700; font-size: 44px; color: var(--ink-soft); }
+  .win { width: 560px; height: 392px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 26px 60px rgba(60, 40, 10, 0.28); }
+  .win .bar { height: 42px; }
+  .win .bar .url { font-size: 14px; }
+  .win .shot { position: relative; width: 560px; height: 350px; }
+  .win .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .chip { width: 560px; text-align: center; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; }
+  .chip span { background: #fff; padding: 6px 18px; border-radius: 999px; box-shadow: 0 0 0 2px var(--line); }
+  .chip .live { background: var(--accent); box-shadow: none; }
+  .theme { font-family: Urbanist, sans-serif; font-weight: 700; font-size: 22px; color: var(--ink-soft); margin-top: 16px; }
+
+  /* ---------- Scene 5: live.txt ---------- */
+  #s5title { left: 0; width: 1920px; top: 96px; text-align: center; font-weight: 900; font-size: 84px; line-height: 1; }
+  #s5sub { left: 0; width: 1920px; top: 202px; text-align: center; font-weight: 700; font-size: 42px; color: var(--ink-soft); }
+  #editor { left: 150px; top: 360px; width: 740px; height: 450px; border-radius: 18px; background: #fffaf3; box-shadow: 0 26px 60px rgba(60, 40, 10, 0.22), 0 0 0 1px rgba(45,42,36,0.08); overflow: hidden; }
+  .ed-head { height: 74px; display: flex; align-items: center; padding: 0 28px; gap: 14px; border-bottom: 2px solid var(--line); font: 700 26px "Space Mono", monospace; }
+  .ed-head .branch { font: 700 20px "Space Mono", monospace; background: var(--sand); border-radius: 999px; padding: 4px 14px; color: var(--ink-soft); }
+  .ed-body { display: flex; padding: 46px 28px; font: 700 64px "Space Mono", monospace; align-items: center; }
+  .ln { color: #b9ab95; width: 90px; font-size: 40px; }
+  #word { position: relative; padding: 0 4px; }
+  #word.sel { background: rgba(7, 72, 184, 0.22); }
+  #caret { display: inline-block; width: 5px; height: 70px; background: var(--ink); vertical-align: middle; margin-left: 2px; }
+  #commit { position: absolute; right: 28px; bottom: 30px; background: var(--accent); color: var(--ink); font: 800 28px Urbanist, sans-serif; padding: 16px 32px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  #status { position: absolute; left: 28px; bottom: 42px; font: 700 24px "Space Mono", monospace; color: var(--ink-soft); }
+  #mini { left: 990px; top: 330px; width: 780px; height: 530px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 26px 60px rgba(60, 40, 10, 0.28); }
+  #mini .shot { position: relative; width: 780px; height: 488px; overflow: hidden; }
+  #mini .shot img { position: absolute; left: 0; top: 0; width: 780px; height: 488px; object-fit: cover; object-position: top; }
+
+  /* ---------- Scene 6: outro ---------- */
+  #logo { left: 900px; top: 190px; width: 120px; height: 120px; color: var(--ink); }
+  #o1 { left: 0; width: 1920px; top: 350px; text-align: center; font-weight: 900; font-size: 150px; line-height: 1; }
+  #o2 { left: 0; width: 1920px; top: 540px; text-align: center; }
+  #o2 .tag { font-size: 40px; transform: rotate(-3deg); }
+  #o3 { left: 0; width: 1920px; top: 680px; text-align: center; font-weight: 800; font-size: 58px; }
+  #o3 span { box-shadow: inset 0 -14px 0 rgba(255, 132, 0, 0.45); }
+  #o4 { left: 0; width: 1920px; top: 790px; text-align: center; font: 700 30px "Space Mono", monospace; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg2" class="abs"></div>
+
+  <!-- Scene 1 -->
+  <div id="h1" class="abs">One portfolio.</div>
+  <div id="h1tag" class="abs"><span class="tag">MANY LOOKS</span></div>
+  <div id="t1" class="abs thumb"><img src="assets/david-hero.jpg" alt=""></div>
+  <div id="t2" class="abs thumb"><img src="assets/jonny-dark.jpg" alt=""></div>
+  <div id="t3" class="abs thumb"><img src="assets/genshin.jpg" alt=""></div>
+
+  <!-- Scenes 2-3: the real david page in a browser window -->
+  <div id="browser" class="abs">
+    <div class="bar"><i></i><i></i><i></i><div class="url">sandeeepkiran.github.io/<b>Mousy-Portfolio</b>/</div></div>
+    <div id="viewport"><iframe id="site" src="sites/david/index.html" scrolling="no"></iframe></div>
+  </div>
+
+  <div id="c1" class="abs cap"><span class="tag">LIVE</span><p>The live look is called <span class="mono">david</span>.</p></div>
+  <div id="c2" class="abs cap"><p>Scroll, and he turns into a hologram.</p></div>
+  <div id="c3" class="abs cap"><p>Five real projects. One open slot for yours.</p></div>
+
+  <!-- Scene 4 -->
+  <div id="s4title" class="abs">Every branch is a design.</div>
+  <div id="s4sub" class="abs">And every branch is live.</div>
+  <div id="w1" class="abs">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">…/Mousy-Portfolio/<b>david</b>/</div></div>
+      <div class="shot"><img src="assets/david-hero.jpg" alt=""></div></div>
+    <div class="chip" style="margin-top:30px"><span class="live">david · live</span></div>
+  </div>
+  <div id="w2" class="abs">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">…/Mousy-Portfolio/<b>jonny</b>/</div></div>
+      <div class="shot"><img id="jd" src="assets/jonny-dark.jpg" alt=""><img id="jl" src="assets/jonny-light.jpg" alt=""><img id="jm" src="assets/jonny-mondstadt.jpg" alt=""></div></div>
+    <div class="chip" style="margin-top:30px"><span>jonny</span></div>
+  </div>
+  <div id="w3" class="abs">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">…/<b>MousyGenshinPreview</b>/</div></div>
+      <div class="shot"><img src="assets/genshin.jpg" alt=""></div></div>
+    <div class="chip" style="margin-top:30px"><span>MousyGenshinPreview</span></div>
+  </div>
+
+  <!-- Scene 5 -->
+  <div id="s5title" class="abs">Switch looks by editing one word.</div>
+  <div id="s5sub" class="abs">The site updates in about a minute.</div>
+  <div id="editor" class="abs">
+    <div class="ed-head">live.txt <span class="branch">main</span></div>
+    <div class="ed-body"><span class="ln">1</span><span id="word">jonny</span><span id="caret"></span></div>
+    <div id="status"></div>
+    <div id="commit">Commit changes</div>
+  </div>
+  <div id="mini" class="abs">
+    <div class="bar"><i></i><i></i><i></i><div class="url">sandeeepkiran.github.io/<b>Mousy-Portfolio</b>/</div></div>
+    <div class="shot"><img id="mj" src="assets/jonny-dark.jpg" alt=""><img id="md" src="assets/david-hero.jpg" alt=""></div>
+  </div>
+
+  <!-- Scene 6 -->
+  <svg id="logo" class="abs" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="3" y="3" width="34" height="34" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text x="20" y="25.5" text-anchor="middle" font-family="Urbanist, sans-serif" font-weight="900" font-size="15" fill="currentColor">SK</text>
+  </svg>
+  <div id="o1" class="abs">Mousy Portfolio</div>
+  <div id="o2" class="abs"><span class="tag">OPEN SOURCE · AGPL-3.0</span></div>
+  <div id="o3" class="abs"><span>sandeeepkiran.github.io</span></div>
+  <div id="o4" class="abs">github.com/SandeeepKiran/Mousy-Portfolio</div>
+
+  <svg id="cursor" class="abs" viewBox="0 0 44 52"><path d="M4 3 L4 40 L14 31 L21 47 L28 44 L21 28 L35 28 Z" fill="#fff" stroke="#2d2a24" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+
+<script>
+/* Every frame is a pure function of time t (seconds). The render script calls
+   window.seek(t) for each frame, then takes a screenshot. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const p = (t, a, b) => clamp((t - a) / (b - a), 0, 1);           // progress 0-1 between a and b
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const easeIn = (x) => x * x * x;
+  const backOut = (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, x) => a + (b - a) * x;
+
+  function set(id, o) {
+    const el = typeof id === "string" ? $(id) : id;
+    const op = o.o === undefined ? 1 : o.o;
+    el.style.opacity = op;
+    el.style.visibility = op <= 0.001 ? "hidden" : "visible";
+    el.style.transform = `translate(${o.x || 0}px, ${o.y || 0}px) scale(${o.s === undefined ? 1 : o.s}) rotate(${o.r || 0}deg)`;
+  }
+  // Text that rises in, holds, and fades out. Returns style values.
+  function rise(t, tin, tout, dy = 40) {
+    const a = easeOut(p(t, tin, tin + 0.45));
+    const b = easeIn(p(t, tout, tout + 0.3));
+    return { o: a * (1 - b), y: (1 - a) * dy - b * 20 };
+  }
+
+  // Scene times.
+  const S2 = 2.5, S3 = 7.6, S4 = 11.0, S5 = 15.0, S6 = 18.4;
+
+  const frame = $("site");
+  let fw, fd, scrollMarks = null;
+
+  function measure() {
+    fw = frame.contentWindow; fd = frame.contentDocument;
+    const proj = fd.getElementById("projects");
+    const special = fd.querySelector(".project-card--special");
+    const projTop = proj.getBoundingClientRect().top + fw.scrollY;
+    const specTop = special.getBoundingClientRect().top + fw.scrollY;
+    scrollMarks = { projects: projTop + 40, special: specTop - 420 };
+  }
+
+  // Scroll position of the david page over time.
+  function scrollAt(t) {
+    if (t < 3.7) return 0;
+    if (t < 6.5) return lerp(0, 2100, easeInOut(p(t, 3.7, 6.5)));
+    if (t < 7.7) return 2100;
+    if (t < 8.7) return lerp(2100, scrollMarks.projects, easeInOut(p(t, 7.7, 8.7)));
+    if (t < 9.4) return scrollMarks.projects;
+    return lerp(scrollMarks.projects, scrollMarks.special, easeInOut(p(t, 9.4, 10.3)));
+  }
+
+  // Pause every CSS animation and transition inside the page and drive it
+  // from the video clock, so each frame is the same on every render.
+  function syncAnimations(t) {
+    for (const a of fd.getAnimations()) {
+      if (a.__t0 === undefined) {
+        if (t < S2) { a.pause(); a.currentTime = 0; continue; }
+        a.__t0 = t;
+      }
+      a.pause();
+      a.currentTime = Math.max(0, (t - a.__t0) * 1000);
+    }
+  }
+
+  const raf = (w) => new Promise((r) => w.requestAnimationFrame(() => r()));
+
+  let cursorPage = null; // where the render script moves the real mouse
+
+  function placeCursor(x, y, o, press) {
+    set("cursor", { x: x - 4, y: y - 3, o, s: press ? 0.86 : 1 });
+  }
+
+  window.ready = async function () {
+    await document.fonts.ready;
+    await new Promise((r) => (frame.contentDocument && frame.contentDocument.readyState === "complete") ? r() : frame.addEventListener("load", r, { once: true }));
+    await frame.contentDocument.fonts.ready;
+    await Promise.all(Array.from(document.images).map((im) => im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; })));
+    measure();
+    return true;
+  };
+
+  window.seek = async function (t) {
+    cursorPage = null;
+
+    /* Background: cream for hook and outro, beige for the middle. */
+    const bgIn = easeInOut(p(t, 2.2, 2.8)), bgOut = easeInOut(p(t, S6 - 0.1, S6 + 0.4));
+    set("bg2", { o: bgIn * (1 - bgOut) });
+
+    /* ---------- Scene 1: hook ---------- */
+    {
+      const a = easeOut(p(t, 0.12, 0.6));
+      const out = easeIn(p(t, 2.15, 2.6));
+      set("h1", { o: a * (1 - out), y: (1 - a) * 70 - out * 160 });
+      const g = backOut(p(t, 0.75, 1.15));
+      set("h1tag", { o: p(t, 0.75, 0.85) * (1 - out), s: lerp(1.7, 1, g), y: -out * 160 });
+      [["t1", -440, -4], ["t2", 0, 2], ["t3", 440, -3]].forEach(([id, dx, r], i) => {
+        const k = backOut(p(t, 1.3 + i * 0.12, 1.75 + i * 0.12));
+        set(id, { x: 768 + dx, y: 640 + (1 - k) * 80 + out * 400, o: p(t, 1.3 + i * 0.12, 1.45 + i * 0.12) * (1 - out), s: lerp(0.7, 1, k), r: r * k });
+      });
+    }
+
+    /* ---------- Scenes 2-3: browser with the real page ---------- */
+    {
+      const a = easeOut(p(t, 2.35, 3.05));
+      const out = easeInOut(p(t, S4 - 0.25, S4 + 0.25));
+      set("browser", { o: Math.min(1, a * 1.4) * (1 - out), y: (1 - a) * 500 + out * 120, s: lerp(0.9, 1, a) * lerp(1, 0.85, out) });
+
+      if (t >= S2 - 0.3 && t < S4 + 0.3) {
+        const y = scrollAt(t);
+        if (Math.abs(fw.scrollY - y) > 0.25) { fw.scrollTo(0, y); fw.dispatchEvent(new Event("scroll")); }
+      }
+
+      set("c1", rise(t, 3.0, 5.15));
+      set("c2", rise(t, 5.5, S3 + 0.45));
+      set("c3", rise(t, 8.4, S4 - 0.3));
+
+      // Cursor glides onto the "Your next project" card and rests there.
+      const cin = p(t, 9.6, 9.8), cgo = easeInOut(p(t, 9.7, 10.55)), cout = p(t, S4 - 0.3, S4 - 0.05);
+      if (t > 9.55 && t < S4) {
+        const rect = fd.querySelector(".project-card--special").getBoundingClientRect();
+        // Page coordinates of the card centre after scroll settles.
+        const target = { x: 312 + (rect.left + rect.width * 0.74) * 0.9, y: 52 + 42 + (rect.top + rect.height * 0.3) * 0.9 };
+        const x = lerp(1700, target.x, cgo), yy = lerp(980, target.y, cgo);
+        placeCursor(x, yy, cin * (1 - cout), false);
+        if (cgo > 0.98) cursorPage = { x, y: yy };
+      }
+    }
+
+    /* ---------- Scene 4: one site, many looks ---------- */
+    {
+      const out = easeIn(p(t, S5 - 0.3, S5));
+      const tt = rise(t, S4 + 0.25, 99); set("s4title", { o: tt.o * (1 - out), y: tt.y - out * 60 });
+      const ts = rise(t, S4 + 0.9, 99); set("s4sub", { o: ts.o * (1 - out), y: ts.y - out * 60 });
+      const cards = [["w1", 120, 360, -5, 0.35], ["w2", 680, 330, 0, 0.5], ["w3", 1240, 360, 5, 0.65]];
+      cards.forEach(([id, x, y, r, d]) => {
+        const k = backOut(p(t, S4 + d, S4 + d + 0.55));
+        const o = p(t, S4 + d, S4 + d + 0.15);
+        set(id, { x, y: y + (1 - k) * 260 + out * 500, r: r * k, s: lerp(0.8, 1, k), o: o * (1 - out) });
+      });
+      $("w2").style.zIndex = 3;
+      // jonny shows its three themes: dark, light, mondstadt.
+      $("jl").style.opacity = p(t, 12.9, 13.1) * (1 - p(t, 13.75, 13.95));
+      $("jm").style.opacity = p(t, 13.75, 13.95);
+    }
+
+    /* ---------- Scene 5: live.txt ---------- */
+    {
+      const out = easeIn(p(t, S6 - 0.3, S6));
+      const tt = rise(t, S5 + 0.2, 99); set("s5title", { o: tt.o * (1 - out), y: tt.y - out * 60 });
+      const ts = rise(t, S5 + 0.7, 99); set("s5sub", { o: ts.o * (1 - out), y: ts.y - out * 60 });
+      const e = easeOut(p(t, S5 + 0.1, S5 + 0.6));
+      set("editor", { x: (1 - e) * -200, o: e * (1 - out), y: out * 300 });
+      const m = easeOut(p(t, S5 + 0.25, S5 + 0.75));
+      set("mini", { x: (1 - m) * 200, o: m * (1 - out), y: out * 300 });
+
+      // Edit: select "jonny" (15.9), type "david" (16.3-16.8), click Commit (17.15).
+      const word = $("word");
+      const typed = "david".slice(0, Math.floor(p(t, 16.3, 16.85) * 5 + 0.0001));
+      word.textContent = t < 16.3 ? "jonny" : typed;
+      word.classList.toggle("sel", t >= 15.95 && t < 16.3);
+      $("caret").style.opacity = (t < 16.3 && Math.floor(t * 2.2) % 2) ? 0 : 1;
+      const press = t > 17.1 && t < 17.25;
+      $("commit").style.transform = `scale(${press ? 0.93 : 1})`;
+      $("status").textContent = t < 17.2 ? "" : (t < 17.65 ? "deploying…" : "live ✓");
+      $("status").style.color = t >= 17.65 ? "#1f7a3a" : "";
+      // Mini browser flips from jonny to david.
+      const flip = easeInOut(p(t, 17.6, 18.0));
+      $("md").style.clipPath = `inset(0 0 ${100 - flip * 100}% 0)`;
+
+      // Cursor path: word -> commit button.
+      if (t > 15.6 && t < S6 - 0.1) {
+        const ex = 150 + (1 - e) * -200, ey = 360;
+        const wordPos = { x: ex + 300, y: ey + 165 }, btn = { x: ex + 610, y: ey + 400 };
+        const g1 = easeInOut(p(t, 15.6, 15.95)), g2 = easeInOut(p(t, 16.6, 17.05));
+        const x = lerp(lerp(860, wordPos.x, g1), btn.x, g2);
+        const y = lerp(lerp(900, wordPos.y, g1), btn.y, g2);
+        placeCursor(x, y, p(t, 15.6, 15.75) * (1 - out), press);
+      } else if (cursorPage === null && !(t > 9.55 && t < S4)) {
+        placeCursor(-100, -100, 0, false);
+      }
+    }
+
+    /* ---------- Scene 6: outro ---------- */
+    {
+      const l = backOut(p(t, S6 + 0.25, S6 + 0.7));
+      set("logo", { o: p(t, S6 + 0.25, S6 + 0.35), s: lerp(0.3, 1, l), r: (1 - l) * -20 });
+      set("o1", rise(t, S6 + 0.4, 99, 60));
+      const g = backOut(p(t, S6 + 0.9, S6 + 1.25));
+      set("o2", { o: p(t, S6 + 0.9, S6 + 1.0), s: lerp(1.6, 1, g) });
+      set("o3", rise(t, S6 + 1.3, 99));
+      set("o4", rise(t, S6 + 1.55, 99));
+    }
+
+    await raf(fw); await raf(fw);
+    syncAnimations(t);
+    await raf(window);
+    return cursorPage;
+  };
+})();
+</script>
+</body>
+</html>
