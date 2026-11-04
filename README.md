@@ -39,3 +39,7 @@ The site updates in about a minute (see the **Actions** tab).
   it starts the deploy on `main`, which rebuilds the site from all branches.
 - If `live.txt` names a branch that does not exist, the deploy stops with a clear error and the
   previous version stays online.
+
+## License
+
+[GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later). You may use, change and share it. If you share a changed version, or run it for others over a network, you must share its source code under the same licence.
