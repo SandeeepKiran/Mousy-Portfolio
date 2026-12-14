@@ -3,6 +3,14 @@
 All notable changes to Sandeep Kiran's Portfolio. Newest first.
 Versions follow `MAJOR.MINOR.PATCH`; every version gets a git tag and a GitHub Release.
 
+## 1.5.1 — 2026-12-14
+
+### Genshin site (`MousyGenshinPreview`)
+
+- Fix: badges and logos now load. They come straight from shields.io instead of GitHub's image
+  proxy, which does not work outside github.com, so they showed as broken images on the site.
+- Refreshed the stats, streak, activity and snake cards.
+
 ## 1.5.0 — 2026-10-17
 
 ### Genshin site (`MousyGenshinPreview`)
